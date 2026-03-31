@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Evently — Discover Events Near You</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a class="logo" href="#home">Event<span>ly</span></a>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#events">Events</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#home" onclick="closeMobile()">Home</a>
+    <a href="#events" onclick="closeMobile()">Events</a>
+  </div>
+
+  <section id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-grid-lines"></div>
+    <div class="hero-content">
+      <div class="hero-text">
+        <div class="hero-badge">Live near you</div>
+        <h1>Discover <em>Events</em><br>Near You</h1>
+        <p>Find concerts, workshops, meetups, and more — curated from thousands of local venues and creators in your
+          city.</p>
+        <div class="hero-actions">
+          <a href="#events" class="btn-primary">Browse Events</a>
+          <a href="#contact" class="btn-ghost">Host an Event</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <div class="stat-num">2.4k+</div>
+            <div class="stat-label">Events this month</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">180+</div>
+            <div class="stat-label">Cities covered</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">98%</div>
+            <div class="stat-label">Happy attendees</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="float-card float-card-main">
+          <div class="fc-tag">🎵 Music</div>
+          <div class="fc-title">Jazz Under the Stars</div>
+          <div class="fc-meta">📅 Apr 12 · Central Park Bandshell</div>
+          <div class="fc-row">
+            <div class="fc-avatar">JZ</div>
+            <div class="fc-attending">+142 attending</div>
+          </div>
+        </div>
+        <div class="float-card float-card-sm">
+          <div class="fc-tag">💻 Tech</div>
+          <div class="fc-title">AI Summit 2025</div>
+          <div class="fc-meta">📅 Apr 18 · Convention Ctr.</div>
+        </div>
+        <div class="float-card float-card-xs">
+          <div class="fc-tag">🍕 Food</div>
+          <div class="fc-title">Street Food Fest</div>
+          <div class="fc-meta">📅 Apr 20</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EVENTS -->
+  <section id="events" style="padding:6rem 5% 6rem; max-width:100%;">
+    <div style="max-width:1200px;margin:0 auto;">
+
+      <div class="section-header reveal">
+        <div>
+          <div class="section-label">What's on</div>
+          <h2 class="section-title">Featured Events</h2>
+        </div>
+        <div class="search-wrap">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.35-4.35" />
+          </svg>
+          <input type="text" id="searchInput" placeholder="Search events…" oninput="filterEvents()" />
+        </div>
+      </div>
+
+      <div class="filter-chips reveal" id="filterChips">
+        <button class="chip active" onclick="setCategory('All', this)">All</button>
+        <button class="chip" onclick="setCategory('Music', this)">🎵 Music</button>
+        <button class="chip" onclick="setCategory('Tech', this)">💻 Tech</button>
+        <button class="chip" onclick="setCategory('Food', this)">🍕 Food</button>
+        <button class="chip" onclick="setCategory('Art', this)">🎨 Art</button>
+        <button class="chip" onclick="setCategory('Sports', this)">🏃 Sports</button>
+      </div>
+
+      <div class="events-grid" id="eventsGrid">
+        <!-- injected by JS -->
+        <div class="no-results" id="noResults">
+          <svg width="48" height="48" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.35-4.35" />
+          </svg>
+          <p>No events found</p>
+          <small>Try a different search or category</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-copy">© 2025 Evently. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Twitter</a>
+        <a href="#">Instagram</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+
+</html>
